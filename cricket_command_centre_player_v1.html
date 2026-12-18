@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>Cricket Command Centre</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#0c1422;--line:#1d2c43;--blue:#168bff;--cyan:#43c8ff;--muted:#91a2ba;--text:#edf5ff;--green:#54d6a0;--red:#ff6b7d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#102c50 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),#0752b5);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 25px #087bff44}
+.brand h1{font-size:17px;margin:0;letter-spacing:.3px}.brand small{color:var(--muted);display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.pill{border:1px solid #25456a;color:#8ccaff;border-radius:999px;padding:7px 11px;font-size:11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:205px 1fr;gap:18px}
+nav{background:#0b1321;border:1px solid var(--line);border-radius:17px;padding:10px;height:max-content;position:sticky;top:12px}
+nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;margin:2px 0}
+nav button.active,nav button:hover{background:#102c4c;color:white}nav button.active{box-shadow:inset 3px 0 var(--blue)}
+main{min-width:0}.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:3px 0 18px}.heading h2{margin:0;font-size:25px}.heading p{color:var(--muted);margin:4px 0 0;font-size:13px}
+.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:10px 14px;font-weight:700}.btn.secondary{background:#17263a;border:1px solid #2a3c55;color:#d9eaff}.btn.danger{background:#40202b;color:#ffb7c0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.card{background:linear-gradient(145deg,#111d30,#0d1625);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:-.5px}.stat-note{font-size:11px;color:#70baff;margin-top:2px}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.card h3{font-size:15px;margin:0 0 13px}.muted{color:var(--muted)}
+.empty{padding:24px 12px;text-align:center;color:var(--muted);border:1px dashed #2a3a50;border-radius:12px;font-size:13px}
+.rowitem{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #1b2a3e}.rowitem:last-child{border-bottom:0}.rowitem strong{display:block;font-size:13px}.rowitem small{color:var(--muted);font-size:11px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#b4c5da}
+input,select,textarea{width:100%;background:#091321;color:var(--text);border:1px solid #293b53;border-radius:9px;padding:10px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px #168bff22}textarea{resize:vertical;min-height:70px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.sectiongap{margin-top:14px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;min-width:560px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #1c2b40}th{color:var(--muted);font-weight:600}td{color:#e2edfb}
+.notice{background:#0c2035;border:1px solid #1d4c78;border-radius:12px;padding:12px;color:#b8dcff;font-size:12px;margin-top:14px}
+.profiletop{display:flex;align-items:center;gap:14px;margin-bottom:16px}.avatar{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,#168bff,#123b75);display:grid;place-items:center;font-size:23px;font-weight:800}
+footer{color:#71849d;font-size:11px;text-align:center;padding:22px 0 8px}
+@media(max-width:760px){.app{padding:13px}.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:6px}nav button{justify-content:center;flex-direction:column;gap:3px;padding:8px 2px;font-size:10px}nav button span:first-child{font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.heading h2{font-size:22px}.pill{font-size:10px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">CC</div><div><h1>CRICKET COMMAND CENTRE</h1><small>PLAYER EDITION · V1</small></div></div>
+ <div class="pill">● LOCAL PROTOTYPE</div>
+</header>
+<div class="layout">
+<nav aria-label="Main navigation">
+ <button class="active" data-page="overview"><span>⌂</span><span>Overview</span></button>
+ <button data-page="matches"><span>🏏</span><span>Matches</span></button>
+ <button data-page="fitness"><span>⚡</span><span>Fitness</span></button>
+ <button data-page="career"><span>🏆</span><span>Career</span></button>
+ <button data-page="profile"><span>👤</span><span>Profile</span></button>
+</nav>
+<main>
+<section class="page active" id="overview">
+ <div class="heading"><div><h2>Player dashboard</h2><p>Your cricket journey, in one place.</p></div><button class="btn" onclick="showPage('matches')">＋ Add match</button></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">MATCHES</div><div class="stat-value" id="statMatches">0</div><div class="stat-note">Recorded matches</div></div>
+  <div class="card"><div class="stat-label">TOTAL RUNS</div><div class="stat-value" id="statRuns">0</div><div class="stat-note">Career tracker</div></div>
+  <div class="card"><div class="stat-label">BATTING AVERAGE</div><div class="stat-value" id="statAvg">—</div><div class="stat-note">Runs ÷ dismissals</div></div>
+  <div class="card"><div class="stat-label">HIGH SCORE</div><div class="stat-value" id="statHigh">—</div><div class="stat-note">Best innings</div></div>
+ </div>
+ <div class="two">
+  <div class="card"><h3>Recent matches</h3><div id="recentMatches" class="empty">No matches recorded yet. Add your first match to start building your stats.</div></div>
+  <div class="card"><h3>Player snapshot</h3><div id="snapshot" class="empty">Add your playing details in Profile to personalise your dashboard.</div></div>
+ </div>
+ <div class="notice">Your entries are saved in this browser on this device. This prototype does not upload or publicly share your data.</div>
+</section>
+
+<section class="page" id="matches">
+ <div class="heading"><div><h2>Match centre</h2><p>Record your batting, bowling and fielding performances.</p></div></div>
+ <div class="card">
+  <h3>Add a match</h3>
+  <form id="matchForm">
+   <div class="formgrid">
+    <div class="field"><label for="mDate">Match date</label><input id="mDate" type="date" required></div>
+    <div class="field"><label for="mOpponent">Opponent</label><input id="mOpponent" placeholder="e.g. District XI" required></div>
+    <div class="field"><label for="mFormat">Format</label><select id="mFormat"><option>50 overs</option><option>T20</option><option>One-day</option><option>Test / multi-day</option><option>Other</option></select></div>
+    <div class="field"><label for="mTournament">Tournament / team (optional)</label><input id="mTournament" placeholder="e.g. Inter-district"></div>
+    <div class="field"><label for="mRuns">Runs scored</label><input id="mRuns" type="number" min="0" value="0" required></div>
+    <div class="field"><label for="mBalls">Balls faced</label><input id="mBalls" type="number" min="0" value="0"></div>
+    <div class="field"><label for="mDismissal">Batting result</label><select id="mDismissal"><option value="out">Out</option><option value="notout">Not out</option><option value="didnotbat">Did not bat</option></select></div>
+    <div class="field"><label for="mWickets">Wickets taken</label><input id="mWickets" type="number" min="0" value="0"></div>
+    <div class="field"><label for="mOvers">Overs bowled (optional)</label><input id="mOvers" type="number" min="0" step="0.1" placeholder="e.g. 4"></div>
+    <div class="field"><label for="mRunsConceded">Runs conceded (optional)</label><input id="mRunsConceded" type="number" min="0" placeholder="e.g. 24"></div>
+    <div class="field"><label for="mCatches">Catches</label><input id="mCatches" type="number" min="0" value="0"></div>
+    <div class="field"><label for="mRunouts">Run-outs</label><input id="mRunouts" type="number" min="0" value="0"></div>
+    <div class="field full"><label for="mNotes">Notes (optional)</label><textarea id="mNotes" placeholder="Conditions, what went well, what to improve..."></textarea></div>
+   </div>
+   <div class="actions"><button class="btn" type="submit">Save match</button><button class="btn secondary" type="reset">Clear form</button></div>
+  </form>
+ </div>
+ <div class="card sectiongap"><h3>Match history</h3><div id="matchHistory" class="empty">Your saved matches will appear here.</div></div>
+</section>
+
+<section class="page" id="fitness">
+ <div class="heading"><div><h2>Fitness tracker</h2><p>Track tests and training progress over time.</p></div></div>
+ <div class="card">
+  <h3>Log a fitness result</h3>
+  <form id="fitnessForm"><div class="formgrid">
+   <div class="field"><label for="fDate">Date</label><input id="fDate" type="date" required></div>
+   <div class="field"><label for="fType">Test / activity</label><select id="fType"><option>Yo-Yo test</option><option>1600 m run</option><option>Long jump</option><option>Pull-ups</option><option>Gym lift</option><option>Other</option></select></div>
+   <div class="field"><label for="fResult">Result</label><input id="fResult" placeholder="e.g. 15.5 or 7 min 36 sec" required></div>
+   <div class="field"><label for="fUnit">Unit (optional)</label><input id="fUnit" placeholder="e.g. level, minutes, reps, kg"></div>
+   <div class="field full"><label for="fNotes">Notes (optional)</label><textarea id="fNotes" placeholder="How did the session feel?"></textarea></div>
+  </div><div class="actions"><button class="btn" type="submit">Save result</button></div></form>
+ </div>
+ <div class="card sectiongap"><h3>Fitness history</h3><div id="fitnessHistory" class="empty">No fitness results recorded yet.</div></div>
+</section>
+
+<section class="page" id="career">
+ <div class="heading"><div><h2>Career timeline</h2><p>Keep a record of selections, tournaments and milestones.</p></div></div>
+ <div class="card"><h3>Add a milestone</h3>
+  <form id="careerForm"><div class="formgrid">
+   <div class="field"><label for="cDate">Date</label><input id="cDate" type="date" required></div>
+   <div class="field"><label for="cType">Category</label><select id="cType"><option>Tournament</option><option>Selection</option><option>Camp</option><option>Achievement</option><option>Other</option></select></div>
+   <div class="field full"><label for="cTitle">Milestone title</label><input id="cTitle" placeholder="e.g. Selected for district camp" required></div>
+   <div class="field full"><label for="cDetails">Details (optional)</label><textarea id="cDetails" placeholder="Add context or a personal note..."></textarea></div>
+  </div><div class="actions"><button class="btn" type="submit">Save milestone</button></div></form>
+ </div>
+ <div class="card sectiongap"><h3>Your timeline</h3><div id="careerHistory" class="empty">Your career milestones will appear here.</div></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="heading"><div><h2>Player profile</h2><p>Your playing details and cricket identity.</p></div></div>
+ <div class="card">
+  <div class="profiletop"><div class="avatar" id="avatar">P</div><div><strong id="profileName">Player profile</strong><div class="muted" id="profileRole">Add your details below</div></div></div>
+  <form id="profileForm"><div class="formgrid">
+   <div class="field"><label for="pName">Player name / nickname</label><input id="pName" placeholder="Your name"></div>
+   <div class="field"><label for="pAge">Age (optional)</label><input id="pAge" type="number" min="5" max="99" placeholder="Age"></div>
+   <div class="field"><label for="pRole">Primary role</label><select id="pRole"><option>Batter</option><option>Bowler</option><option>All-rounder</option><option>Wicketkeeper-batter</option></select></div>
+   <div class="field"><label for="pBat">Batting style</label><select id="pBat"><option>Right-hand bat</option><option>Left-hand bat</option><option>Prefer not to say</option></select></div>
+   <div class="field"><label for="pBowl">Bowling style (optional)</label><input id="pBowl" placeholder="e.g. Right-arm medium"></div>
+   <div class="field"><label for="pTeam">Current team / club (optional)</label><input id="pTeam" placeholder="Team or club"></div>
+  </div><div class="actions"><button class="btn" type="submit">Save profile</button></div></form>
+ </div>
+ <div class="notice">Privacy first: this version stores profile and performance data only in your browser. There are no public profiles, logins, cloud backups or academy access yet.</div>
+ <div class="card sectiongap"><h3>Data controls</h3><p class="muted" style="font-size:12px">Download a backup of your records, or clear this browser's saved prototype data.</p><div class="actions"><button class="btn secondary" id="exportBtn" type="button">Export my data</button><button class="btn danger" id="clearBtn" type="button">Clear all data</button></div></div>
+</section>
+</main>
+</div>
+<footer>CRICKET COMMAND CENTRE · PLAYER EDITION · LOCAL PROTOTYPE</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const KEY="ccc_player_v1";
+const blank=()=>({matches:[],fitness:[],career:[],profile:{}});
+let data=blank();
+try{const saved=localStorage.getItem(KEY);if(saved){const parsed=JSON.parse(saved);data={...blank(),...parsed};}}catch(e){console.warn("Could not load saved data",e);}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert("The browser could not save your data. Check available storage.");}}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));}
+window.showPage=showPage;
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function dateText(d){if(!d)return "Date not set";const x=new Date(d+"T00:00:00");return isNaN(x)?"":x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});}
+function render(){
+ const ms=data.matches, runs=ms.reduce((a,m)=>a+(+m.runs||0),0), dismissals=ms.filter(m=>m.dismissal==="out").length;
+ $("statMatches").textContent=ms.length;$("statRuns").textContent=runs;$("statAvg").textContent=dismissals?(runs/dismissals).toFixed(2):"—";
+ $("statHigh").textContent=ms.length?Math.max(...ms.filter(m=>m.dismissal!=="didnotbat").map(m=>+m.runs||0),0):"—";
+ const sorted=[...ms].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ $("recentMatches").innerHTML=sorted.length?sorted.slice(0,4).map(m=>`<div class="rowitem"><div><strong>${esc(m.opponent)} · ${esc(m.format)}</strong><small>${dateText(m.date)}${m.tournament?" · "+esc(m.tournament):""}</small></div><strong>${m.dismissal==="didnotbat"?"DNB":esc(m.runs)+(m.dismissal==="notout"?"*":"")}</strong></div>`).join(""):'<div class="empty">No matches recorded yet. Add your first match to start building your stats.</div>';
+ $("matchHistory").innerHTML=sorted.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Format</th><th>Runs</th><th>Wkts</th><th>Fielding</th><th></th></tr></thead><tbody>${sorted.map(m=>`<tr><td>${dateText(m.date)}</td><td>${esc(m.opponent)}</td><td>${esc(m.format)}</td><td>${m.dismissal==="didnotbat"?"DNB":esc(m.runs)+(m.dismissal==="notout"?"*":"")}</td><td>${+m.wickets||0}</td><td>${(+m.catches||0)} C / ${(+m.runouts||0)} RO</td><td><button class="btn danger" style="padding:6px 8px;font-size:11px" data-delete-match="${m.id}">Delete</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Your saved matches will appear here.</div>';
+ $("fitnessHistory").innerHTML=data.fitness.length?[...data.fitness].sort((a,b)=>b.date.localeCompare(a.date)).map(f=>`<div class="rowitem"><div><strong>${esc(f.type)}: ${esc(f.result)} ${esc(f.unit)}</strong><small>${dateText(f.date)}${f.notes?" · "+esc(f.notes):""}</small></div><button class="btn danger" style="padding:6px 8px;font-size:11px" data-delete-fitness="${f.id}">Delete</button></div>`).join(""):'<div class="empty">No fitness results recorded yet.</div>';
+ $("careerHistory").innerHTML=data.career.length?[...data.career].sort((a,b)=>b.date.localeCompare(a.date)).map(c=>`<div class="rowitem"><div><strong>${esc(c.title)}</strong><small>${dateText(c.date)} · ${esc(c.type)}${c.details?" · "+esc(c.details):""}</small></div><button class="btn danger" style="padding:6px 8px;font-size:11px" data-delete-career="${c.id}">Delete</button></div>`).join(""):'<div class="empty">Your career milestones will appear here.</div>';
+ const p=data.profile||{},name=p.name||"Player profile";$("profileName").textContent=name;$("profileRole").textContent=[p.role,p.team].filter(Boolean).join(" · ")||"Add your details below";$("avatar").textContent=(p.name||"P").trim().charAt(0).toUpperCase()||"P";
+ $("snapshot").innerHTML=p.name?`<div class="rowitem"><div><strong>${esc(p.name)}</strong><small>${esc(p.role||"Role not set")}</small></div></div><div class="rowitem"><div><strong>${esc(p.bat||"Batting style not set")}</strong><small>Batting</small></div></div><div class="rowitem"><div><strong>${esc(p.bowl||"Not set")}</strong><small>Bowling</small></div></div><div class="rowitem"><div><strong>${esc(p.team||"Not set")}</strong><small>Team / club</small></div></div>`:'<div class="empty">Add your playing details in Profile to personalise your dashboard.</div>';
+}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+$("matchForm").addEventListener("submit",e=>{e.preventDefault();data.matches.push({id:id(),date:$("mDate").value,opponent:$("mOpponent").value.trim(),format:$("mFormat").value,tournament:$("mTournament").value.trim(),runs:+$("mRuns").value,balls:+$("mBalls").value||0,dismissal:$("mDismissal").value,wickets:+$("mWickets").value||0,overs:$("mOvers").value,runsConceded:$("mRunsConceded").value,catches:+$("mCatches").value||0,runouts:+$("mRunouts").value||0,notes:$("mNotes").value.trim()});save();e.target.reset();$("mRuns").value=0;$("mBalls").value=0;$("mWickets").value=0;$("mCatches").value=0;$("mRunouts").value=0;render();alert("Match saved.");});
+$("fitnessForm").addEventListener("submit",e=>{e.preventDefault();data.fitness.push({id:id(),date:$("fDate").value,type:$("fType").value,result:$("fResult").value.trim(),unit:$("fUnit").value.trim(),notes:$("fNotes").value.trim()});save();e.target.reset();render();alert("Fitness result saved.");});
+$("careerForm").addEventListener("submit",e=>{e.preventDefault();data.career.push({id:id(),date:$("cDate").value,type:$("cType").value,title:$("cTitle").value.trim(),details:$("cDetails").value.trim()});save();e.target.reset();render();alert("Milestone saved.");});
+$("profileForm").addEventListener("submit",e=>{e.preventDefault();data.profile={name:$("pName").value.trim(),age:$("pAge").value,role:$("pRole").value,bat:$("pBat").value,bowl:$("pBowl").value.trim(),team:$("pTeam").value.trim()};save();render();alert("Profile saved.");});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.deleteMatch){if(confirm("Delete this match?")){data.matches=data.matches.filter(x=>x.id!==b.dataset.deleteMatch);save();render();}}if(b.dataset.deleteFitness){if(confirm("Delete this fitness entry?")){data.fitness=data.fitness.filter(x=>x.id!==b.dataset.deleteFitness);save();render();}}if(b.dataset.deleteCareer){if(confirm("Delete this milestone?")){data.career=data.career.filter(x=>x.id!==b.dataset.deleteCareer);save();render();}}});
+$("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="cricket-command-centre-backup.json";a.click();URL.revokeObjectURL(url);});
+$("clearBtn").addEventListener("click",()=>{if(confirm("This will permanently clear all Cricket Command Centre data saved in this browser. Continue?")){data=blank();save();$("profileForm").reset();render();alert("Local prototype data cleared.");}});
+const today=new Date().toISOString().slice(0,10);["mDate","fDate","cDate"].forEach(k=>$(k).value=today);
+const p=data.profile||{};if(p.name!==undefined){$("pName").value=p.name||"";$("pAge").value=p.age||"";$("pRole").value=p.role||"Batter";$("pBat").value=p.bat||"Right-hand bat";$("pBowl").value=p.bowl||"";$("pTeam").value=p.team||"";}
+render();
+})();
+</script>
+</body>
+</html>
