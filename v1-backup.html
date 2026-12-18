@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cricket Command Centre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#f3f6ff;font-family:Arial,sans-serif}
+header{padding:25px 18px;background:#101827;border-bottom:1px solid #183b65}
+h1{font-size:23px;color:#39a9ff;margin:0}
+header p{color:#91a7c1;font-size:12px}
+nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#101827}
+button{background:#14243a;color:#eaf5ff;border:1px solid #24496f;border-radius:8px;padding:11px;cursor:pointer}
+button.active,.primary{background:#087bdb;color:white}
+main{padding:16px;max-width:850px;margin:auto}
+h2{color:#49aaff}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#111b2a;border:1px solid #203751;border-radius:12px;padding:16px}
+.number{font-size:27px;font-weight:bold;color:#49aaff}
+small{color:#9badc2}
+input,select{width:100%;padding:12px;margin:7px 0 14px;background:#111b2a;border:1px solid #34516e;border-radius:7px;color:white}
+label{color:#b8cce2;font-size:13px}
+.entry{padding:12px;background:#111b2a;border-radius:9px;margin:10px 0}
+section{display:none}section.show{display:block}
+.primary{width:100%;padding:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>CRICKET COMMAND CENTRE</h1>
+<p>YOUR GAME. YOUR DATA. YOUR PROGRESS.</p>
+</header>
+<nav>
+<button class="active" onclick="show('home',this)">Overview</button>
+<button onclick="show('matches',this)">Matches</button>
+<button onclick="show('fitness',this)">Fitness</button>
+<button onclick="show('career',this)">Career</button>
+<button onclick="show('profile',this)">Profile</button>
+</nav>
+<main>
+<section id="home" class="show">
+<h2>Player Dashboard</h2>
+<div class="cards">
+<div class="card"><small>Matches</small><div class="number" id="matchesN">0</div></div>
+<div class="card"><small>Total Runs</small><div class="number" id="runsN">0</div></div>
+<div class="card"><small>Batting Average</small><div class="number" id="avgN">0</div></div>
+<div class="card"><small>Highest Score</small><div class="number" id="highN">0</div></div>
+</div>
+<h2>Recent Matches</h2><div id="recent">No matches recorded yet.</div>
+</section>
+<section id="matches">
+<h2>Match Centre</h2>
+<label>Opponent</label><input id="opponent" placeholder="Opponent team">
+<label>Date</label><input id="date" type="date">
+<label>Format</label><select id="format"><option>50 Overs</option><option>T20</option><option>Test</option><option>Other</option></select>
+<label>Runs</label><input id="runs" type="number" min="0" value="0">
+<label>Balls faced</label><input id="balls" type="number" min="0" value="0">
+<label>Dismissed?</label><select id="out"><option value="yes">Yes</option><option value="no">Not out</option></select>
+<label>Wickets</label><input id="wickets" type="number" min="0" value="0">
+<label>Catches</label><input id="catches" type="number" min="0" value="0">
+<button class="primary" onclick="addMatch()">Save Match</button>
+<h2>Match History</h2><div id="history"></div>
+</section>
+<section id="fitness">
+<h2>Fitness Tracker</h2>
+<label>Test</label><select id="test"><option>Yo-Yo Test</option><option>1600m Run</option><option>Long Jump</option><option>Pull-ups</option><option>Gym</option><option>Other</option></select>
+<label>Result</label><input id="result" placeholder="Enter result">
+<label>Date</label><input id="fitdate" type="date">
+<button class="primary" onclick="addFitness()">Save Fitness Result</button>
+<div id="fitnessList"></div>
+</section>
+<section id="career">
+<h2>Career History</h2>
+<label>Achievement</label><input id="achievement" placeholder="Tournament, selection, camp...">
+<label>Date</label><input id="careerdate" type="date">
+<button class="primary" onclick="addCareer()">Save Achievement</button>
+<div id="careerList"></div>
+</section>
+<section id="profile">
+<h2>Player Profile</h2>
+<label>Player Name</label><input id="playerName" placeholder="Your name">
+<label>Age</label><input id="age" type="number">
+<label>Primary Role</label><select id="role"><option>Opening Batter</option><option>Batter</option><option>All-rounder</option><option>Bowler</option><option>Wicketkeeper</option></select>
+<label>Batting Style</label><select id="batting"><option>Right-handed</option><option>Left-handed</option></select>
+<button class="primary" onclick="saveProfile()">Save Profile</button>
+<p id="profileStatus"></p>
+</section>
+</main>
+<script>
+const get=(k,d=[])=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function show(id,b){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+}
+function refresh(){
+let m=get('ccmatches'),runs=m.reduce((a,x)=>a+x.runs,0);
+let outs=m.filter(x=>x.out).length;
+document.getElementById('matchesN').textContent=m.length;
+document.getElementById('runsN').textContent=runs;
+document.getElementById('avgN').textContent=outs?(runs/outs).toFixed(1):runs;
+document.getElementById('highN').textContent=m.length?Math.max(...m.map(x=>x.runs)):0;
+document.getElementById('history').innerHTML=m.map(x=>`<div class="entry"><b>${x.opponent||'Match'}</b><br>${x.date} · ${x.format}<br>${x.runs}${x.out?'':'*'} runs off ${x.balls} balls · ${x.wickets} wickets · ${x.catches} catches</div>`).join('')||'No matches yet.';
+document.getElementById('recent').innerHTML=m.slice(-3).reverse().map(x=>`<div class="entry">${x.opponent}: ${x.runs}${x.out?'':'*'} runs</div>`).join('')||'No matches recorded yet.';
+document.getElementById('fitnessList').innerHTML=get('ccfitness').map(x=>`<div class="entry">${x.test}: ${x.result} · ${x.date}</div>`).join('');
+document.getElementById('careerList').innerHTML=get('cccareer').map(x=>`<div class="entry">${x.title} · ${x.date}</div>`).join('');
+}
+function addMatch(){
+let m=get('ccmatches');m.push({opponent:opponent.value,date:date.value,format:format.value,runs:+runs.value,balls:+balls.value,out:out.value==='yes',wickets:+wickets.value,catches:+catches.value});
+put('ccmatches',m);refresh();alert('Match saved!');
+}
+function addFitness(){
+let a=get('ccfitness');a.push({test:test.value,result:result.value,date:fitdate.value});put('ccfitness',a);refresh();alert('Fitness result saved!');
+}
+function addCareer(){
+let a=get('cccareer');a.push({title:achievement.value,date:careerdate.value});put('cccareer',a);refresh();alert('Achievement saved!');
+}
+function saveProfile(){
+put('ccprofile',{name:playerName.value,age:age.value,role:role.value,batting:batting.value});
+profileStatus.textContent='Profile saved!';
+}
+refresh();
+</script>
+</body>
+</html>
