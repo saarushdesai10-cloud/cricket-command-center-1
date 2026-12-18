@@ -1,83 +1,92 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080D17">
 <title>Cricket Command Centre</title>
 <style>
-:root {
-  --bg:#080D17;--panel:#101827;--panel2:#142136;
-  --blue:#168BFF;--cyan:#48B8FF;--text:#F2F6FC;
-  --muted:#91A1B7;--border:#23334B;
+:root{
+--bg:#080D17;--panel:#101B2B;--panel2:#14243A;
+--blue:#168BFF;--cyan:#52BCFF;--text:#F3F7FC;
+--muted:#91A1B7;--border:#263750;--red:#EF5265;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
 font-family:Inter,Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-nav{height:70px;padding:0 6%;display:flex;align-items:center;
+nav{height:68px;padding:0 5%;display:flex;align-items:center;
 justify-content:space-between;border-bottom:1px solid var(--border);
-position:sticky;top:0;background:#080D17ed;z-index:5}
-.logo{font-size:18px;font-weight:900;letter-spacing:1px}
+position:sticky;top:0;background:#080D17F5;z-index:5}
+.logo{font-weight:900;letter-spacing:1px;font-size:17px}
 .logo span{color:var(--blue)}
-.navlinks{display:flex;gap:20px;align-items:center}
-.navlinks button{background:none;border:0;color:var(--muted)}
-.wrap{max-width:1150px;margin:auto;padding:35px 22px}
-.hero{min-height:490px;display:flex;align-items:center;
-background:radial-gradient(ellipse at 85% 45%,#123968 0%,#0A1527 38%,#080D17 75%);
-border-bottom:1px solid var(--border);padding:65px 8%}
-.hero-content{max-width:650px}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;
-letter-spacing:3px;text-transform:uppercase}
-h1{font-size:clamp(38px,7vw,72px);line-height:1.03;
-margin:20px 0;letter-spacing:-2px}
-h1 span{color:var(--blue)}
-p{color:var(--muted);line-height:1.7}
-.primary{background:var(--blue);color:white;border:0;
-padding:14px 24px;border-radius:8px;font-weight:800}
-.secondary{background:var(--panel2);color:white;border:1px solid var(--border);
-padding:13px 20px;border-radius:8px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.section-title{font-size:25px;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:16px;margin-top:25px}
-.card{background:var(--panel);border:1px solid var(--border);
-border-radius:13px;padding:21px}
-.card h3{margin:8px 0}
-.card p{font-size:13px;margin-bottom:0}
-.feature-icon{font-size:25px}
-.preview{background:linear-gradient(120deg,#101E33,#0C1422);
-border:1px solid var(--border);border-radius:16px;padding:25px;margin-top:30px}
+.navlinks{display:flex;gap:7px;flex-wrap:wrap}
+.navlinks button{border:0;background:none;color:var(--muted);
+padding:10px;font-size:12px}
+.navlinks button.active{color:var(--cyan)}
+.wrap{max-width:1150px;margin:auto;padding:32px 20px}
 .hidden{display:none!important}
-.page-heading{margin-bottom:28px}
-.page-heading h2{font-size:30px;margin:0 0 8px}
-.stat{font-size:30px;font-weight:900;margin-top:12px}
-.stat-label{font-size:12px;color:var(--muted)}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+h1{font-size:42px;letter-spacing:-1.5px;margin:8px 0}
+h2{font-size:29px;margin:5px 0}
+h3{margin:5px 0 15px}
+p{color:var(--muted);line-height:1.6}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;
+letter-spacing:3px;text-transform:uppercase}
+.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:15px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:13px;padding:20px;margin-bottom:16px}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:1px}
+.stat{font-size:32px;font-weight:900;margin-top:9px}
+.primary,.secondary,.danger{border:0;border-radius:8px;
+padding:12px 18px;font-weight:800}
+.primary{background:var(--blue);color:white}
+.secondary{background:var(--panel2);border:1px solid var(--border);color:white}
+.danger{background:#4B202B;color:#FFB2BC;border:1px solid #73303E}
+button:disabled{opacity:.5;cursor:not-allowed}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
 gap:14px}
-.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
-.field input,.field select{width:100%;background:#0A1321;
-border:1px solid var(--border);color:white;padding:13px;border-radius:8px}
-.form-actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-.match{display:flex;justify-content:space-between;gap:15px;
-padding:16px 0;border-bottom:1px solid var(--border)}
-.match strong{display:block;margin-bottom:5px}
-.small{font-size:12px;color:var(--muted)}
-.toast{position:fixed;bottom:25px;right:20px;z-index:20;
-background:#10243A;border:1px solid #168BFF;color:white;
-padding:15px 20px;border-radius:10px;box-shadow:0 8px 35px #0008;
-transform:translateY(25px);opacity:0;transition:.25s;pointer-events:none}
-.toast.show{transform:translateY(0);opacity:1}
-footer{border-top:1px solid var(--border);padding:30px;
-text-align:center;color:var(--muted);font-size:12px;margin-top:45px}
-a{color:var(--cyan)}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.field input,.field select{width:100%;background:#091321;color:white;
+border:1px solid var(--border);border-radius:8px;padding:12px;min-height:43px}
+.field select{appearance:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;
+gap:10px;flex-wrap:wrap;margin:22px 0 12px}
+.innings{border:1px solid var(--border);border-radius:12px;
+padding:18px;margin:15px 0;background:#0C1625}
+.innings h3{color:var(--cyan)}
+.matchrow{display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
+.matchrow:last-child{border:0}
+.matchrow strong{display:block}
+.small{font-size:12px;color:var(--muted);margin-top:5px}
+.tag{display:inline-block;background:#142D49;color:#72C5FF;
+padding:5px 9px;border-radius:6px;font-size:11px}
+.toast{position:fixed;bottom:22px;right:18px;background:#102B45;
+border:1px solid var(--blue);padding:14px 20px;border-radius:10px;
+z-index:20;opacity:0;transform:translateY(15px);
+transition:.25s;pointer-events:none;box-shadow:0 8px 30px #0008}
+.toast.show{opacity:1;transform:translateY(0)}
+.modal{position:fixed;inset:0;background:#000B;z-index:15;
+display:flex;align-items:center;justify-content:center;padding:20px}
+.modalbox{width:100%;max-width:390px;background:var(--panel);
+border:1px solid var(--border);padding:25px;border-radius:15px}
+.bar{height:8px;background:#203149;border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--blue)}
+.empty{color:var(--muted);padding:18px 0}
+footer{border-top:1px solid var(--border);text-align:center;
+padding:25px;color:var(--muted);font-size:11px;margin-top:30px}
 @media(max-width:600px){
- nav{padding:0 15px}.navlinks{gap:9px}
- .navlinks button{font-size:11px}
- .hero{padding:55px 23px;min-height:440px}
- .wrap{padding:27px 16px}
+nav{padding:0 10px;height:auto;min-height:65px;gap:5px}
+.logo{font-size:12px}.navlinks{gap:0}
+.navlinks button{font-size:10px;padding:9px 5px}
+.wrap{padding:24px 14px}h1{font-size:34px}
+h2{font-size:25px}
 }
 </style>
 </head>
@@ -86,316 +95,647 @@ a{color:var(--cyan)}
 <nav>
  <div class="logo">CRICKET <span>COMMAND</span> CENTRE</div>
  <div class="navlinks">
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('dashboard')">Dashboard</button>
-  <button onclick="showPage('profile')">Profile</button>
+  <button id="nav-dashboard" onclick="page('dashboard')">Dashboard</button>
+  <button id="nav-add" onclick="page('add')">+ Match</button>
+  <button id="nav-details" onclick="page('details')">Detailed Stats</button>
+  <button id="nav-profile" onclick="page('profile')">Profile</button>
  </div>
 </nav>
 
-<section id="home">
- <div class="hero">
-  <div class="hero-content">
-   <div class="eyebrow">Your game. Your numbers. Your journey.</div>
-   <h1>OWN YOUR GAME.<br><span>MASTER YOUR NUMBERS.</span></h1>
-   <p>Every run. Every wicket. Every improvement.
-   Take control of your cricket journey with your own performance command centre.</p>
-   <div class="hero-actions">
-    <button class="primary" onclick="startApp()">GET STARTED →</button>
-    <button class="secondary" onclick="showPage('features')">Explore features</button>
-   </div>
-  </div>
+<!-- DASHBOARD: STATISTICS ONLY -->
+<section id="dashboard" class="hidden wrap">
+ <div class="eyebrow">Player command centre</div>
+ <h1 id="welcome">Welcome, Player.</h1>
+ <p id="roleLine">Your cricket performance at a glance.</p>
+
+ <div class="sectionhead"><h2>Batting</h2><span class="tag">Career statistics</span></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">RUNS</div><div class="stat" id="dRuns">0</div></div>
+  <div class="card"><div class="stat-label">AVERAGE</div><div class="stat" id="dAvg">—</div></div>
+  <div class="card"><div class="stat-label">STRIKE RATE</div><div class="stat" id="dSR">—</div></div>
+  <div class="card"><div class="stat-label">FOURS / SIXES</div><div class="stat" id="dBoundaries">0 / 0</div></div>
  </div>
 
- <div class="wrap" id="features">
-  <div class="eyebrow">Built for cricketers</div>
-  <h2 class="section-title">Your performance, all in one place.</h2>
-  <p>Whether you are starting out or competing at a high level.</p>
-  <div class="grid">
-   <div class="card"><div class="feature-icon">🏏</div>
-    <h3>Batting analytics</h3><p>Track runs, averages, strike rates and consistency.</p></div>
-   <div class="card"><div class="feature-icon">🎯</div>
-    <h3>Bowling analytics</h3><p>Monitor wickets, economy, overs and bowling performance.</p></div>
-   <div class="card"><div class="feature-icon">🧤</div>
-    <h3>Fielding records</h3><p>Keep track of catches and other fielding contributions.</p></div>
-   <div class="card"><div class="feature-icon">💪</div>
-    <h3>Fitness tracking</h3><p>Record fitness tests and monitor your progress.</p></div>
-  </div>
-  <div class="preview">
-   <div class="eyebrow">One platform. Complete picture.</div>
-   <h2>Understand your cricket.</h2>
-   <p>Record your performances, review your numbers and identify areas to improve.</p>
-   <button class="primary" onclick="startApp()">BUILD YOUR PROFILE →</button>
-  </div>
+ <div class="sectionhead"><h2>Bowling</h2></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">WICKETS</div><div class="stat" id="dWickets">0</div></div>
+  <div class="card"><div class="stat-label">ECONOMY</div><div class="stat" id="dEconomy">—</div></div>
+  <div class="card"><div class="stat-label">BOWLING AVERAGE</div><div class="stat" id="dBowlAvg">—</div></div>
+  <div class="card"><div class="stat-label">BOWLING STRIKE RATE</div><div class="stat" id="dBowlSR">—</div></div>
+ </div>
+
+ <div class="sectionhead"><h2>Fielding & Matches</h2></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">CATCHES</div><div class="stat" id="dCatches">0</div></div>
+  <div class="card"><div class="stat-label">RUN OUTS</div><div class="stat" id="dRunouts">0</div></div>
+  <div class="card"><div class="stat-label">MATCHES</div><div class="stat" id="dMatches">0</div></div>
+  <div class="card"><div class="stat-label">INNINGS</div><div class="stat" id="dInnings">0</div></div>
+ </div>
+
+ <div class="card">
+  <div class="sectionhead"><h3>Recent matches</h3><span class="tag">Latest records</span></div>
+  <div id="recentMatches"></div>
+ </div>
+ <div class="actions">
+  <button class="secondary" onclick="exportData()">EXPORT BACKUP</button>
+  <button class="secondary" onclick="document.getElementById('importFile').click()">IMPORT BACKUP</button>
+  <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importData(event)">
  </div>
 </section>
 
-<section id="onboarding" class="hidden wrap">
- <div class="page-heading"><div class="eyebrow">Player registration</div>
- <h2>Let's set up your profile.</h2><p>Tell us a little about your cricket.</p></div>
+<!-- ADD MATCH: SEPARATE PAGE -->
+<section id="add" class="hidden wrap">
+ <div class="eyebrow">Performance recording</div>
+ <h1 id="formHeading">Add a match.</h1>
+ <p>Record your batting, bowling and fielding contributions independently.</p>
+
  <div class="card">
-  <div class="form-grid">
-   <div class="field"><label>Player name</label><input id="newName" placeholder="Your name"></div>
-   <div class="field"><label>Age</label><input id="newAge" type="number" min="1" max="100" placeholder="Age"></div>
+  <h3>Match information</h3>
+  <div class="formgrid">
+   <div class="field"><label>Opponent</label><input id="opponent" placeholder="Opponent name"></div>
+   <div class="field"><label>Match date</label><input id="matchDate" type="date"></div>
+   <div class="field"><label>Format</label>
+    <select id="format"><option>T20</option><option>50 Overs</option>
+    <option>Test</option><option>Other</option></select></div>
+   <div class="field"><label>Venue (optional)</label><input id="venue" placeholder="Ground"></div>
+   <div class="field"><label>Number of innings</label>
+    <select id="inningsCount" onchange="buildInnings()">
+     <option value="1">1 innings</option><option value="2">2 innings</option>
+     <option value="3">3 innings</option><option value="4">4 innings</option>
+    </select></div>
+  </div>
+ </div>
+
+ <div class="sectionhead"><h2>Innings performances</h2>
+ <span class="tag">Batting · Bowling · Fielding</span></div>
+ <div id="inningsForms"></div>
+
+ <div class="actions">
+  <button class="primary" onclick="saveMatch()">SAVE MATCH</button>
+  <button class="secondary" onclick="page('dashboard')">CANCEL</button>
+ </div>
+</section>
+
+<!-- DETAILED STATISTICS -->
+<section id="details" class="hidden wrap">
+ <div class="eyebrow">Performance intelligence</div>
+ <h1>Detailed statistics.</h1>
+ <p>Discover patterns in batting dismissals, delivery lengths and bowling performance.</p>
+
+ <div class="sectionhead"><h2>Dismissal analysis</h2></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">MOST COMMON DISMISSAL</div>
+   <div class="stat" style="font-size:22px" id="mostDismissal">—</div></div>
+  <div class="card"><div class="stat-label">MOST COMMON LENGTH</div>
+   <div class="stat" style="font-size:22px" id="mostLength">—</div></div>
+  <div class="card"><div class="stat-label">BOWLER STYLE</div>
+   <div class="stat" style="font-size:22px" id="mostBowler">—</div></div>
+ </div>
+ <div class="card"><h3>Dismissal modes</h3><div id="dismissalChart"></div></div>
+ <div class="card"><h3>Dismissals by delivery length</h3><div id="lengthChart"></div></div>
+ <div class="card"><h3>Dismissals by bowling style</h3><div id="styleChart"></div></div>
+
+ <div class="sectionhead"><h2>Bowling performance</h2></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">DOT BALLS</div><div class="stat" id="dotBalls">0</div></div>
+  <div class="card"><div class="stat-label">MAIDENS</div><div class="stat" id="maidens">0</div></div>
+  <div class="card"><div class="stat-label">WIDES</div><div class="stat" id="wides">0</div></div>
+  <div class="card"><div class="stat-label">NO BALLS</div><div class="stat" id="noballs">0</div></div>
+ </div>
+ <div class="card"><h3>Bowling figures by innings</h3><div id="bowlingHistory"></div></div>
+ <p class="small">Detailed dismissal analysis depends on the information entered for each dismissal. Missing details are not assumed.</p>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="hidden wrap">
+ <div class="eyebrow">Player identity</div>
+ <h1>Player profile.</h1>
+ <div class="card">
+  <div class="formgrid">
+   <div class="field"><label>Player name</label><input id="pName"></div>
+   <div class="field"><label>Age</label><input id="pAge" type="number"></div>
    <div class="field"><label>Playing role</label>
-    <select id="newRole"><option>Batter</option><option>Bowler</option>
+    <select id="pRole"><option>Batter</option><option>Bowler</option>
     <option>All-rounder</option><option>Wicketkeeper</option></select></div>
    <div class="field"><label>Batting style</label>
-    <select id="newBat"><option>Right-handed</option><option>Left-handed</option></select></div>
+    <select id="pBat"><option>Right-handed</option><option>Left-handed</option></select></div>
+   <div class="field"><label>Bowling arm</label>
+    <select id="pArm"><option>Right-arm</option><option>Left-arm</option></select></div>
    <div class="field"><label>Bowling style</label>
-    <input id="newBowl" placeholder="e.g. Right-arm fast"></div>
-   <div class="field"><label>Jersey number</label>
-    <input id="newJersey" type="number" placeholder="Optional"></div>
-  </div>
-  <div class="form-actions">
-   <button class="primary" onclick="createProfile()">CREATE PROFILE →</button>
-  </div>
- </div>
-</section>
-
-<section id="dashboard" class="hidden wrap">
- <div class="page-heading">
-  <div class="eyebrow">Player command centre</div>
-  <h2 id="welcome">Welcome, Player.</h2>
-  <p>Your cricket performance at a glance.</p>
- </div>
- <div class="grid">
-  <div class="card"><div class="stat-label">TOTAL RUNS</div><div class="stat" id="totalRuns">0</div></div>
-  <div class="card"><div class="stat-label">BATTING AVERAGE</div><div class="stat" id="average">0.00</div></div>
-  <div class="card"><div class="stat-label">STRIKE RATE</div><div class="stat" id="strikeRate">0.00</div></div>
-  <div class="card"><div class="stat-label">MATCHES</div><div class="stat" id="matches">0</div></div>
- </div>
-
- <div class="grid">
-  <div class="card">
-   <h3>Record a match</h3>
-   <div class="form-grid">
-    <div class="field"><label>Opponent</label><input id="opponent" placeholder="Opponent"></div>
-    <div class="field"><label>Date</label><input id="matchDate" type="date"></div>
-    <div class="field"><label>Format</label><select id="format">
-     <option>50 Overs</option><option>T20</option><option>Test</option><option>Other</option>
+    <select id="pBowl">
+     <option value="">Select bowling style</option>
+     <option>Fast</option><option>Fast-medium</option>
+     <option>Medium-fast</option><option>Medium</option>
+     <option>Medium-slow</option><option>Slow</option>
+     <option>Off-break</option><option>Leg-break</option>
+     <option>Left-arm orthodox</option><option>Left-arm wrist spin</option>
+     <option>Right-arm wrist spin</option><option>Other</option>
     </select></div>
-    <div class="field"><label>Runs</label><input id="runs" type="number" min="0" value="0"></div>
-    <div class="field"><label>Balls faced</label><input id="balls" type="number" min="0" value="0"></div>
-    <div class="field"><label>Dismissal</label><select id="dismissal">
-     <option value="not out">Not out</option><option>Bowled</option><option>LBW</option>
-     <option>Caught</option><option>Caught behind</option><option>Stumped</option>
-     <option>Run out</option><option>Hit wicket</option><option>Other</option>
-    </select></div>
-    <div class="field"><label>Wickets</label><input id="wickets" type="number" min="0" value="0"></div>
-    <div class="field"><label>Catches</label><input id="catches" type="number" min="0" value="0"></div>
-   </div>
-   <div class="form-actions">
-    <button class="primary" onclick="saveMatch()">SAVE MATCH</button>
-   </div>
+   <div class="field"><label>Jersey number</label><input id="pJersey" type="number"></div>
   </div>
-  <div class="card">
-   <h3>Player profile</h3>
-   <p id="profileSummary">Set up your player profile to get started.</p>
-   <button class="secondary" onclick="showPage('profile')">EDIT PROFILE</button>
+  <div class="actions">
+   <button class="primary" onclick="saveProfile()">SAVE PROFILE</button>
   </div>
  </div>
-
- <div class="card" style="margin-top:20px">
-  <h3>Recent matches</h3>
-  <div id="matchList"><p>No matches recorded yet.</p></div>
- </div>
- <div class="form-actions">
+ <div class="card">
+  <h3>Data management</h3>
+  <p>Your data is currently stored in this browser on this device.</p>
   <button class="secondary" onclick="exportData()">EXPORT MY DATA</button>
  </div>
 </section>
 
-<section id="profile" class="hidden wrap">
- <div class="page-heading"><div class="eyebrow">Player identity</div>
- <h2>Your profile</h2><p>Keep your cricket information up to date.</p></div>
- <div class="card">
-  <div class="form-grid">
-   <div class="field"><label>Name</label><input id="editName"></div>
-   <div class="field"><label>Age</label><input id="editAge" type="number"></div>
-   <div class="field"><label>Role</label><select id="editRole">
-    <option>Batter</option><option>Bowler</option><option>All-rounder</option><option>Wicketkeeper</option>
-   </select></div>
-   <div class="field"><label>Batting style</label><select id="editBat">
-    <option>Right-handed</option><option>Left-handed</option>
-   </select></div>
-   <div class="field"><label>Bowling style</label><input id="editBowl"></div>
-   <div class="field"><label>Jersey number</label><input id="editJersey" type="number"></div>
-  </div>
-  <div class="form-actions">
-   <button class="primary" onclick="updateProfile()">SAVE CHANGES</button>
-   <button class="secondary" onclick="showPage('dashboard')">BACK</button>
+<!-- CUSTOM DELETE CONFIRMATION -->
+<div id="deleteModal" class="modal hidden">
+ <div class="modalbox">
+  <div class="eyebrow">Confirm action</div>
+  <h2>Delete this match?</h2>
+  <p>This match and its innings records will be permanently removed from this browser.</p>
+  <div class="actions">
+   <button class="secondary" onclick="closeDelete()">CANCEL</button>
+   <button class="danger" onclick="confirmDelete()">DELETE MATCH</button>
   </div>
  </div>
-</section>
+</div>
 
 <div id="toast" class="toast"></div>
 <footer>CRICKET COMMAND CENTRE · OWN YOUR GAME.</footer>
 
 <script>
-const KEYS={matches:'ccmatches',fitness:'ccfitness',career:'cccareer',profile:'ccprofile'};
+const KEY={
+ matches:'ccmatches',fitness:'ccfitness',
+ career:'cccareer',profile:'ccprofile'
+};
 
 function read(key,fallback){
  try{
-  const value=JSON.parse(localStorage.getItem(key));
-  return value===null?fallback:value;
+  const v=JSON.parse(localStorage.getItem(key));
+  return v===null?fallback:v;
  }catch(e){return fallback;}
 }
-function write(key,value){localStorage.setItem(key,JSON.stringify(value));}
-
-let matches=read(KEYS.matches,[]);
-let fitness=read(KEYS.fitness,[]);
-let career=read(KEYS.career,[]);
-let profile=read(KEYS.profile,{});
-
+function write(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
+}
+let matches=read(KEY.matches,[]);
+let fitness=read(KEY.fitness,[]);
+let career=read(KEY.career,[]);
+let profile=read(KEY.profile,{});
 if(!Array.isArray(matches))matches=[];
 if(!Array.isArray(fitness))fitness=[];
 if(!Array.isArray(career))career=[];
 if(!profile||typeof profile!=='object'||Array.isArray(profile))profile={};
 
+let deleteIndex=-1;
+let editingIndex=-1;
+let formInnings=[];
+
+function el(id){return document.getElementById(id)}
+function val(id){return el(id).value}
+function num(id){return Math.max(0,Number(val(id))||0)}
+function safeNumber(v){return Math.max(0,Number(v)||0)}
+
 function toast(message){
- const el=document.getElementById('toast');
- el.textContent='✓  '+message;
- el.classList.add('show');
+ const t=el('toast');
+ t.textContent='✓  '+message;
+ t.classList.add('show');
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+ window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
 }
 
-function showPage(page){
- ['home','onboarding','dashboard','profile'].forEach(id=>
-  document.getElementById(id).classList.add('hidden'));
- if(page==='features'){
-  document.getElementById('home').classList.remove('hidden');
-  document.getElementById('features').scrollIntoView({behavior:'smooth'});
-  return;
- }
- document.getElementById(page).classList.remove('hidden');
- if(page==='dashboard')refreshDashboard();
- if(page==='profile')loadProfile();
+function page(name){
+ ['dashboard','add','details','profile'].forEach(id=>el(id).classList.add('hidden'));
+ el(name).classList.remove('hidden');
+ ['dashboard','add','details','profile'].forEach(id=>{
+  el('nav-'+id).classList.toggle('active',id===name);
+ });
+ if(name==='dashboard')refreshDashboard();
+ if(name==='details')refreshDetails();
+ if(name==='profile')loadProfile();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function startApp(){
- if(profile.name){showPage('dashboard');}
- else{showPage('onboarding');}
+function number(v){return Number.isFinite(Number(v))?Number(v):0}
+function total(arr,key){return arr.reduce((s,x)=>s+number(x[key]),0)}
+
+function legacyToInnings(m){
+ if(Array.isArray(m.innings))return m.innings;
+ return [{
+  batting:{
+   played:true,runs:number(m.runs),balls:number(m.balls),
+   fours:number(m.fours),sixes:number(m.sixes),
+   out:m.out===true,
+   dismissal:m.dismissal||'',
+   bowlerStyle:m.bowlerStyle||'',
+   deliveryLength:m.deliveryLength||''
+  },
+  bowling:{
+   played:number(m.wickets)>0,
+   overs:'',balls:0,wickets:number(m.wickets),
+   runs:0,maidens:0,dotBalls:0,wides:0,noBalls:0
+  },
+  fielding:{
+   catches:number(m.catches),runouts:0,stumpings:0
+  }
+ }];
 }
 
-function createProfile(){
- const name=document.getElementById('newName').value.trim();
- if(!name){toast('Please enter your name');return;}
- profile={
-  ...profile,name,
-  age:document.getElementById('newAge').value,
-  role:document.getElementById('newRole').value,
-  batting:document.getElementById('newBat').value,
-  bowling:document.getElementById('newBowl').value,
-  jersey:document.getElementById('newJersey').value
- };
- write(KEYS.profile,profile);
- toast('Player profile created');
- showPage('dashboard');
-}
-
-function loadProfile(){
- document.getElementById('editName').value=profile.name||'';
- document.getElementById('editAge').value=profile.age||'';
- document.getElementById('editRole').value=profile.role||'Batter';
- document.getElementById('editBat').value=profile.batting||'Right-handed';
- document.getElementById('editBowl').value=profile.bowling||'';
- document.getElementById('editJersey').value=profile.jersey||'';
-}
-
-function updateProfile(){
- const name=document.getElementById('editName').value.trim();
- if(!name){toast('Please enter your name');return;}
- profile={
-  ...profile,name,
-  age:document.getElementById('editAge').value,
-  role:document.getElementById('editRole').value,
-  batting:document.getElementById('editBat').value,
-  bowling:document.getElementById('editBowl').value,
-  jersey:document.getElementById('editJersey').value
- };
- write(KEYS.profile,profile);
- toast('Profile updated successfully');
- showPage('dashboard');
-}
-
-function saveMatch(){
- const opponent=document.getElementById('opponent').value.trim();
- const runs=Number(document.getElementById('runs').value);
- const balls=Number(document.getElementById('balls').value);
- const wickets=Number(document.getElementById('wickets').value);
- const catches=Number(document.getElementById('catches').value);
- if(!opponent){toast('Please enter the opponent');return;}
- if([runs,balls,wickets,catches].some(n=>!Number.isFinite(n)||n<0)){
-  toast('Please check your match figures');return;
- }
- const dismissal=document.getElementById('dismissal').value;
- matches.unshift({
-  opponent,date:document.getElementById('matchDate').value,
-  format:document.getElementById('format').value,
-  runs,balls,out:dismissal!=='not out',
-  dismissal,wickets,catches
- });
- write(KEYS.matches,matches);
- ['opponent','matchDate'].forEach(id=>document.getElementById(id).value='');
- ['runs','balls','wickets','catches'].forEach(id=>document.getElementById(id).value=0);
- document.getElementById('dismissal').value='not out';
- toast('Match saved successfully');
- refreshDashboard();
-}
-
-function getNumber(match,key){
- const n=Number(match?.[key]??0);
- return Number.isFinite(n)?n:0;
+function allInnings(){
+ return matches.flatMap(m=>legacyToInnings(m));
 }
 
 function refreshDashboard(){
- const name=profile.name||'Player';
- document.getElementById('welcome').textContent='Welcome, '+name+'.';
- document.getElementById('profileSummary').textContent=
-  [profile.role,profile.batting,profile.bowling].filter(Boolean).join(' · ')||'Complete your profile.';
- const runs=matches.reduce((s,m)=>s+getNumber(m,'runs'),0);
- const balls=matches.reduce((s,m)=>s+getNumber(m,'balls'),0);
- const outs=matches.filter(m=>m.out===true||(
-  typeof m.dismissal==='string'&&m.dismissal.toLowerCase()!=='not out'
- )).length;
- document.getElementById('totalRuns').textContent=runs;
- document.getElementById('average').textContent=outs?(runs/outs).toFixed(2):'—';
- document.getElementById('strikeRate').textContent=balls?(runs/balls*100).toFixed(2):'—';
- document.getElementById('matches').textContent=matches.length;
- const list=document.getElementById('matchList');
- if(!matches.length){list.innerHTML='<p>No matches recorded yet.</p>';return;}
+ const inns=allInnings();
+ const batting=inns.map(i=>i.batting||{}).filter(b=>b.played);
+ const bowling=inns.map(i=>i.bowling||{}).filter(b=>b.played);
+ const fielding=inns.map(i=>i.fielding||{});
+ const runs=total(batting,'runs');
+ const balls=total(batting,'balls');
+ const outs=batting.filter(b=>b.out===true).length;
+ const fours=total(batting,'fours');
+ const sixes=total(batting,'sixes');
+ const wickets=total(bowling,'wickets');
+ const conceded=total(bowling,'runs');
+ const bowlBalls=total(bowling,'balls');
+ const catches=total(fielding,'catches');
+ const runouts=total(fielding,'runouts');
+
+ el('welcome').textContent='Welcome, '+(profile.name||'Player')+'.';
+ el('roleLine').textContent=[profile.role,profile.batting,profile.bowling].filter(Boolean).join(' · ')||'Your cricket performance at a glance.';
+ el('dRuns').textContent=runs;
+ el('dAvg').textContent=outs?(runs/outs).toFixed(2):'—';
+ el('dSR').textContent=balls?(runs/balls*100).toFixed(2):'—';
+ el('dBoundaries').textContent=fours+' / '+sixes;
+ el('dWickets').textContent=wickets;
+ el('dEconomy').textContent=bowlBalls?(conceded/(bowlBalls/6)).toFixed(2):'—';
+ el('dBowlAvg').textContent=wickets?(conceded/wickets).toFixed(2):'—';
+ el('dBowlSR').textContent=wickets?(bowlBalls/wickets).toFixed(2):'—';
+ el('dCatches').textContent=catches;
+ el('dRunouts').textContent=runouts;
+ el('dMatches').textContent=matches.length;
+ el('dInnings').textContent=inns.length;
+
+ const list=el('recentMatches');
  list.innerHTML='';
- matches.slice(0,8).forEach(m=>{
-  const row=document.createElement('div');row.className='match';
+ if(!matches.length){list.innerHTML='<div class="empty">No matches recorded yet.</div>';return;}
+ matches.slice(0,8).forEach((m,index)=>{
+  const actualIndex=index;
+  const row=document.createElement('div');
+  row.className='matchrow';
   const left=document.createElement('div');
   const strong=document.createElement('strong');
   strong.textContent=m.opponent||'Match';
-  const small=document.createElement('div');small.className='small';
-  small.textContent=[m.date,m.format].filter(Boolean).join(' · ');
+  const small=document.createElement('div');
+  small.className='small';
+  const mi=legacyToInnings(m);
+  const matchRuns=mi.reduce((s,i)=>s+number(i.batting?.runs),0);
+  small.textContent=(m.date||'')+' · '+(m.format||'')+' · '+matchRuns+' runs · '+mi.length+' innings';
   left.append(strong,small);
-  const right=document.createElement('div');right.style.textAlign='right';
-  const score=document.createElement('strong');
-  score.textContent=getNumber(m,'runs')+' runs';
-  const detail=document.createElement('div');detail.className='small';
-  detail.textContent=getNumber(m,'balls')+' balls';
-  right.append(score,detail);row.append(left,right);list.append(row);
+  const right=document.createElement('div');
+  const del=document.createElement('button');
+  del.className='danger';del.textContent='DELETE';
+  del.style.padding='9px 11px';del.style.fontSize='11px';
+  del.onclick=()=>askDelete(actualIndex);
+  right.append(del);
+  row.append(left,right);
+  list.append(row);
+ });
+}
+
+function buildInnings(){
+ const count=Number(val('inningsCount'));
+ const container=el('inningsForms');
+ const old=collectForms();
+ formInnings=old;
+ container.innerHTML='';
+ for(let i=0;i<count;i++){
+  const data=old[i]||{};
+  const b=data.batting||{};
+  const w=data.bowling||{};
+  const f=data.fielding||{};
+  const box=document.createElement('div');
+  box.className='innings';
+  box.innerHTML=`
+   <h3>Innings ${i+1}</h3>
+   <div class="sectionhead"><h3>Batting</h3><span class="tag">Optional</span></div>
+   <div class="formgrid">
+    <div class="field"><label>Batting recorded?</label>
+     <select id="bPlayed${i}"><option value="yes">Yes</option><option value="no">No</option></select></div>
+    <div class="field"><label>Runs</label><input id="bRuns${i}" type="number" min="0" value="${number(b.runs)}"></div>
+    <div class="field"><label>Balls faced</label><input id="bBalls${i}" type="number" min="0" value="${number(b.balls)}"></div>
+    <div class="field"><label>Fours</label><input id="bFours${i}" type="number" min="0" value="${number(b.fours)}"></div>
+    <div class="field"><label>Sixes</label><input id="bSixes${i}" type="number" min="0" value="${number(b.sixes)}"></div>
+    <div class="field"><label>Dismissed?</label><select id="bOut${i}">
+     <option value="no">Not out</option><option value="yes">Out</option></select></div>
+    <div class="field"><label>Dismissal mode</label><select id="bDismissal${i}">
+     <option value="">Select dismissal</option>
+     <option>Bowled</option><option>LBW</option><option>Caught</option>
+     <option>Caught behind</option><option>Stumped</option><option>Run out</option>
+     <option>Hit wicket</option><option>Hit the ball twice</option>
+     <option>Obstructing the field</option><option>Retired out</option><option>Other</option>
+    </select></div>
+    <div class="field"><label>Bowler's style</label><select id="bStyle${i}">
+     <option value="">Unknown / not applicable</option>
+     ${bowlingOptions()}</select></div>
+    <div class="field"><label>Delivery length</label><select id="bLength${i}">
+     <option value="">Not recorded</option>
+     <option>Yorker</option><option>Full toss</option><option>Full length</option>
+     <option>Good length</option><option>Back of a length</option>
+     <option>Short pitched</option><option>Bouncer</option><option>Other</option>
+    </select></div>
+   </div>
+   <div class="sectionhead"><h3>Bowling</h3><span class="tag">Optional</span></div>
+   <div class="formgrid">
+    <div class="field"><label>Bowling recorded?</label><select id="wPlayed${i}">
+     <option value="no">No</option><option value="yes">Yes</option></select></div>
+    <div class="field"><label>Overs (e.g. 4.2)</label><input id="wOvers${i}" placeholder="0.0" value="${w.overs||''}"></div>
+    <div class="field"><label>Runs conceded</label><input id="wRuns${i}" type="number" min="0" value="${number(w.runs)}"></div>
+    <div class="field"><label>Wickets</label><input id="wWickets${i}" type="number" min="0" value="${number(w.wickets)}"></div>
+    <div class="field"><label>Maidens</label><input id="wMaidens${i}" type="number" min="0" value="${number(w.maidens)}"></div>
+    <div class="field"><label>Dot balls</label><input id="wDots${i}" type="number" min="0" value="${number(w.dotBalls)}"></div>
+    <div class="field"><label>Wides</label><input id="wWides${i}" type="number" min="0" value="${number(w.wides)}"></div>
+    <div class="field"><label>No-balls</label><input id="wNoBalls${i}" type="number" min="0" value="${number(w.noBalls)}"></div>
+   </div>
+   <div class="sectionhead"><h3>Fielding</h3><span class="tag">Optional</span></div>
+   <div class="formgrid">
+    <div class="field"><label>Catches</label><input id="fCatches${i}" type="number" min="0" value="${number(f.catches)}"></div>
+    <div class="field"><label>Run-outs</label><input id="fRunouts${i}" type="number" min="0" value="${number(f.runouts)}"></div>
+    <div class="field"><label>Stumpings</label><input id="fStumpings${i}" type="number" min="0" value="${number(f.stumpings)}"></div>
+   </div>`;
+  container.append(box);
+
+  el('bPlayed'+i).value=b.played===false?'no':'yes';
+  el('bOut'+i).value=b.out?'yes':'no';
+  el('bDismissal'+i).value=b.dismissal||'';
+  el('bStyle'+i).value=b.bowlerStyle||'';
+  el('bLength'+i).value=b.deliveryLength||'';
+  el('wPlayed'+i).value=w.played?'yes':'no';
+ }
+}
+
+function bowlingOptions(){
+ return ['Right-arm fast','Right-arm fast-medium','Right-arm medium',
+ 'Right-arm medium-slow','Right-arm off-break','Right-arm leg-break',
+ 'Right-arm wrist spin','Left-arm fast','Left-arm fast-medium',
+ 'Left-arm medium','Left-arm orthodox','Left-arm wrist spin','Other']
+ .map(x=>`<option>${x}</option>`).join('');
+}
+
+function oversToBalls(value){
+ const s=String(value||'0').trim();
+ if(!/^\d+(\.\d)?$/.test(s))return null;
+ const parts=s.split('.');
+ const whole=Number(parts[0]);
+ const extra=parts.length>1?Number(parts[1]):0;
+ if(extra>5)return null;
+ return whole*6+extra;
+}
+
+function collectForms(){
+ const count=Number(el('inningsCount')?.value||1);
+ const result=[];
+ for(let i=0;i<count;i++){
+  if(!el('bRuns'+i))continue;
+  result.push({
+   batting:{
+    played:val('bPlayed'+i)==='yes',
+    runs:num('bRuns'+i),balls:num('bBalls'+i),
+    fours:num('bFours'+i),sixes:num('bSixes'+i),
+    out:val('bOut'+i)==='yes',
+    dismissal:val('bDismissal'+i),
+    bowlerStyle:val('bStyle'+i),
+    deliveryLength:val('bLength'+i)
+   },
+   bowling:{
+    played:val('wPlayed'+i)==='yes',
+    overs:val('wOvers'+i),
+    balls:oversToBalls(val('wOvers'+i))||0,
+    runs:num('wRuns'+i),wickets:num('wWickets'+i),
+    maidens:num('wMaidens'+i),dotBalls:num('wDots'+i),
+    wides:num('wWides'+i),noBalls:num('wNoBalls'+i)
+   },
+   fielding:{
+    catches:num('fCatches'+i),runouts:num('fRunouts'+i),
+    stumpings:num('fStumpings'+i)
+   }
+  });
+ }
+ return result;
+}
+
+function saveMatch(){
+ const opponent=val('opponent').trim();
+ if(!opponent){toast('Enter the opponent name');return;}
+ const innings=collectForms();
+ if(!innings.length){toast('Add at least one innings');return;}
+ for(const i of innings){
+  if(i.batting.out&&!i.batting.dismissal){
+   toast('Select the dismissal mode');return;
+  }
+  if(i.bowling.played&&i.bowling.balls===null){
+   toast('Check the overs format');return;
+  }
+ }
+ const record={
+  opponent,date:val('matchDate'),format:val('format'),
+  venue:val('venue'),innings,
+  createdAt:new Date().toISOString()
+ };
+ if(editingIndex>=0){
+  matches[editingIndex]=record;
+  editingIndex=-1;
+ }else{
+  matches.unshift(record);
+ }
+ write(KEY.matches,matches);
+ toast('Match saved successfully');
+ resetMatchForm();
+ page('dashboard');
+}
+
+function resetMatchForm(){
+ el('opponent').value='';
+ el('venue').value='';
+ el('inningsCount').value='1';
+ el('matchDate').value=new Date().toISOString().slice(0,10);
+ el('formHeading').textContent='Add a match.';
+ buildInnings();
+}
+
+function editMatch(index){
+ const m=matches[index];
+ if(!m)return;
+ editingIndex=index;
+ const innings=legacyToInnings(m);
+ el('formHeading').textContent='Edit match.';
+ el('opponent').value=m.opponent||'';
+ el('matchDate').value=m.date||'';
+ el('format').value=m.format||'T20';
+ el('venue').value=m.venue||'';
+ el('inningsCount').value=String(Math.min(4,Math.max(1,innings.length)));
+ buildInnings();
+ // Restore existing innings into form fields
+ innings.forEach((i,n)=>{
+  const b=i.batting||{},w=i.bowling||{},f=i.fielding||{};
+  const set=(id,v)=>{if(el(id))el(id).value=v??''};
+  set('bRuns'+n,b.runs);set('bBalls'+n,b.balls);
+  set('bFours'+n,b.fours);set('bSixes'+n,b.sixes);
+  set('bPlayed'+n,b.played===false?'no':'yes');
+  set('bOut'+n,b.out?'yes':'no');
+  set('bDismissal'+n,b.dismissal);set('bStyle'+n,b.bowlerStyle);
+  set('bLength'+n,b.deliveryLength);
+  set('wPlayed'+n,w.played?'yes':'no');
+  set('wOvers'+n,w.overs);set('wRuns'+n,w.runs);
+  set('wWickets'+n,w.wickets);set('wMaidens'+n,w.maidens);
+  set('wDots'+n,w.dotBalls);set('wWides'+n,w.wides);
+  set('wNoBalls'+n,w.noBalls);
+  set('fCatches'+n,f.catches);set('fRunouts'+n,f.runouts);
+  set('fStumpings'+n,f.stumpings);
+ });
+ page('add');
+}
+
+function askDelete(index){
+ deleteIndex=index;
+ el('deleteModal').classList.remove('hidden');
+}
+function closeDelete(){
+ deleteIndex=-1;el('deleteModal').classList.add('hidden');
+}
+function confirmDelete(){
+ if(deleteIndex<0)return;
+ matches.splice(deleteIndex,1);
+ write(KEY.matches,matches);
+ closeDelete();
+ toast('Match deleted');
+ refreshDashboard();
+}
+
+function loadProfile(){
+ el('pName').value=profile.name||'';
+ el('pAge').value=profile.age||'';
+ el('pRole').value=profile.role||'Batter';
+ el('pBat').value=profile.batting||'Right-handed';
+ el('pArm').value=profile.bowlingArm||'Right-arm';
+ el('pBowl').value=profile.bowling||'';
+ el('pJersey').value=profile.jersey||'';
+}
+function saveProfile(){
+ const name=val('pName').trim();
+ if(!name){toast('Enter your name');return;}
+ profile={
+  ...profile,name,age:val('pAge'),role:val('pRole'),
+  batting:val('pBat'),bowlingArm:val('pArm'),
+  bowling:val('pBowl'),jersey:val('pJersey')
+ };
+ write(KEY.profile,profile);
+ toast('Profile updated');
+ page('dashboard');
+}
+
+function countValues(items,key){
+ const result={};
+ items.forEach(x=>{
+  const v=x[key];
+  if(v)result[v]=(result[v]||0)+1;
+ });
+ return result;
+}
+function mostCommon(obj){
+ const entries=Object.entries(obj).sort((a,b)=>b[1]-a[1]);
+ return entries.length?entries[0][0]:'—';
+}
+function chart(id,obj){
+ const root=el(id);root.innerHTML='';
+ const entries=Object.entries(obj).sort((a,b)=>b[1]-a[1]);
+ if(!entries.length){root.innerHTML='<p class="empty">No recorded data yet.</p>';return;}
+ const max=Math.max(...entries.map(x=>x[1]),1);
+ entries.forEach(([name,value])=>{
+  const row=document.createElement('div');
+  row.style.margin='15px 0';
+  const label=document.createElement('div');
+  label.style.display='flex';label.style.justifyContent='space-between';
+  label.style.fontSize='12px';label.style.marginBottom='7px';
+  const a=document.createElement('span');a.textContent=name;
+  const b=document.createElement('span');b.textContent=value;
+  label.append(a,b);
+  const bar=document.createElement('div');bar.className='bar';
+  const fill=document.createElement('span');
+  fill.style.width=(value/max*100)+'%';bar.append(fill);
+  row.append(label,bar);root.append(row);
+ });
+}
+
+function refreshDetails(){
+ const inns=allInnings();
+ const dismissed=inns.map(i=>i.batting||{}).filter(b=>b.out);
+ const modes=countValues(dismissed,'dismissal');
+ const lengths=countValues(dismissed,'deliveryLength');
+ const styles=countValues(dismissed,'bowlerStyle');
+ el('mostDismissal').textContent=mostCommon(modes);
+ el('mostLength').textContent=mostCommon(lengths);
+ el('mostBowler').textContent=mostCommon(styles);
+ chart('dismissalChart',modes);
+ chart('lengthChart',lengths);
+ chart('styleChart',styles);
+
+ const bowl=inns.map(i=>i.bowling||{}).filter(b=>b.played);
+ el('dotBalls').textContent=total(bowl,'dotBalls');
+ el('maidens').textContent=total(bowl,'maidens');
+ el('wides').textContent=total(bowl,'wides');
+ el('noballs').textContent=total(bowl,'noBalls');
+ const history=el('bowlingHistory');history.innerHTML='';
+ if(!bowl.length){history.innerHTML='<p class="empty">No bowling performances recorded yet.</p>';return;}
+ bowl.forEach((b,i)=>{
+  const row=document.createElement('div');row.className='matchrow';
+  const left=document.createElement('div');
+  left.textContent='Bowling innings '+(i+1);
+  const right=document.createElement('strong');
+  right.textContent=(b.overs||'0.0')+' overs · '+number(b.runs)+' runs · '+number(b.wickets)+' wickets';
+  row.append(left,right);history.append(row);
  });
 }
 
 function exportData(){
- const data={matches,fitness,career,profile,exportedAt:new Date().toISOString()};
+ const data={
+  matches,fitness,career,profile,
+  exportedAt:new Date().toISOString(),
+  version:'2.1'
+ };
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob);
  const a=document.createElement('a');
  a.href=url;a.download='cricket-command-centre-backup.json';
  a.click();URL.revokeObjectURL(url);
- toast('Your backup is ready');
+ toast('Backup exported');
 }
 
-document.getElementById('matchDate').value=new Date().toISOString().slice(0,10);
-refreshDashboard();
+function importData(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data||!Array.isArray(data.matches))throw Error('Invalid backup');
+   if(!confirm('Import this backup and replace the current records?'))return;
+   matches=data.matches;
+   fitness=Array.isArray(data.fitness)?data.fitness:[];
+   career=Array.isArray(data.career)?data.career:[];
+   profile=data.profile&&typeof data.profile==='object'?data.profile:{};
+   write(KEY.matches,matches);write(KEY.fitness,fitness);
+   write(KEY.career,career);write(KEY.profile,profile);
+   toast('Backup imported');
+   page('dashboard');
+  }catch(e){toast('Could not read this backup');}
+  finally{event.target.value='';}
+ };
+ reader.readAsText(file);
+}
+
+// INITIALISE
+el('matchDate').value=new Date().toISOString().slice(0,10);
+buildInnings();
+if(profile.name)page('dashboard');
+else page('profile');
 </script>
 </body>
 </html>
-
